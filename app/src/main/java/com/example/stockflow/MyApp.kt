@@ -4,6 +4,7 @@ import android.app.Application
 import com.example.stockflow.di.categoriaDomainModule
 import com.example.stockflow.di.dataBaseModule
 import com.example.stockflow.di.networkModule
+import com.example.stockflow.di.productoDomainModule
 import com.example.stockflow.di.repositoryModule
 import com.example.stockflow.di.viewModelModule
 import org.koin.android.ext.koin.androidContext
@@ -23,7 +24,8 @@ class MyApp: Application() {
                 dataBaseModule,
                 repositoryModule,
                 categoriaDomainModule,
-                viewModelModule
+                viewModelModule,
+                productoDomainModule
             )
         }
     }
