@@ -90,22 +90,41 @@ fun CategoriaDetalleScreen(
         }
     ) { paddingValues ->
 
-        if(uiState.categoria != null){
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-            ) {
-                CategoriaDetalleHeard(
-                    modifier = Modifier.padding(horizontal = 12.dp),
-                    onBackClick = { viewModel.onEvent(CategoriaDetalleUiEvent.Navigate.OnBackChanged) }
-                )
-                CategoriaDetalleCard(
-                    modifier = Modifier.padding(horizontal = 12.dp),
-                    categoria = uiState.categoria!!
-                )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+        ) {
+            when {
+                uiState.isLoading && uiState.categoria == null -> {
+                    androidx.compose.material3.CircularProgressIndicator(
+                        color = Color(0xFF00796B),
+                        modifier = Modifier.align(Alignment.Center)
+                    )
+                }
+                uiState.errorMessage != null && uiState.categoria == null -> {
+                    Text(
+                        text = "Error: ${uiState.errorMessage}",
+                        color = Color.Red,
+                        fontSize = 14.sp,
+                        modifier = Modifier.align(Alignment.Center).padding(16.dp)
+                    )
+                }
+                uiState.categoria != null -> {
+                    Column(
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        CategoriaDetalleHeard(
+                            modifier = Modifier.padding(horizontal = 12.dp),
+                            onBackClick = { viewModel.onEvent(CategoriaDetalleUiEvent.Navigate.OnBackChanged) }
+                        )
+                        CategoriaDetalleCard(
+                            modifier = Modifier.padding(horizontal = 12.dp),
+                            categoria = uiState.categoria!!
+                        )
+                    }
+                }
             }
-
         }
     }
 }

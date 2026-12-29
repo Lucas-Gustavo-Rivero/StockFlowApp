@@ -3,6 +3,7 @@ package com.example.stockflow
 import android.app.Application
 import com.example.stockflow.di.categoriaDomainModule
 import com.example.stockflow.di.dataBaseModule
+import com.example.stockflow.di.movimientoDomainModule
 import com.example.stockflow.di.networkModule
 import com.example.stockflow.di.productoDomainModule
 import com.example.stockflow.di.repositoryModule
@@ -25,7 +26,8 @@ class MyApp: Application() {
                 repositoryModule,
                 categoriaDomainModule,
                 viewModelModule,
-                productoDomainModule
+                productoDomainModule,
+                movimientoDomainModule
             )
         }
     }

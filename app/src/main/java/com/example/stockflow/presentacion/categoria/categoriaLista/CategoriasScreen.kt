@@ -43,15 +43,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.stockflow.domain.model.Categoria
-import org.koin.androidx.compose.koinViewModel
 import com.example.stockflow.R
+import com.example.stockflow.domain.model.Categoria
+import com.example.stockflow.presentacion.components.FooterNavegacion
+import com.example.stockflow.presentacion.components.TabNavegacion
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun CategoriasScree(
     viewModel: CategoriasViewModel = koinViewModel(),
-    onNavegateDetail: (String) -> Unit,
-    onNavegateCreate: () -> Unit
+    onNavegateDetail: (String) -> Unit = {},
+    onNavegateCreate: () -> Unit = {},
+    onNavegateProduct: () -> Unit = {},
+    onNavegateMovimiento: () -> Unit = {}
 ){
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -68,7 +72,15 @@ fun CategoriasScree(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = Color.White
+        containerColor = Color.White,
+        bottomBar = {
+            FooterNavegacion(
+                tabActual = TabNavegacion.CATEGORIAS,
+                onNavigateCategory = {},
+                onNavigateProduct = onNavegateProduct,
+                onNavigateMovimiento = onNavegateMovimiento
+            )
+        }
     ) {paddingValues ->
         Column(
             modifier = Modifier
@@ -96,9 +108,10 @@ fun CategoriasScree(
                 })
             CategoriasLista(
                 modifier = Modifier.padding(horizontal = 12.dp),
-                uiState.categorias,
+                categorias = uiState.categorias,
+                errorMessage = uiState.errorMessage,
                 onDetailClick = { viewModel.onEvent(CategoriasUiEvent.Navigate.Detail(id = it)) }
-                )
+            )
         }
     }
 }
@@ -237,17 +250,50 @@ fun CategoriasOpciones(
 fun CategoriasLista(
     modifier: Modifier,
     categorias : List<Categoria>,
+    errorMessage: String? = null,
     onDetailClick: (String) -> Unit
 ){
-    LazyColumn(
-        modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(vertical = 8.dp)
-    ) {
-        items(items = categorias, key = {it.id}){categoria ->
-            CategoriasCard(
-                categoria = categoria,
-                modifier = Modifier.padding(vertical = 8.dp),
-                onDetailClick = onDetailClick)
+    when {
+        errorMessage != null -> {
+            Box(
+                modifier = modifier
+                    .fillMaxWidth()
+                    .padding(32.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "Error: $errorMessage",
+                    color = Color.Red,
+                    fontSize = 14.sp
+                )
+            }
+        }
+        categorias.isEmpty() -> {
+            Box(
+                modifier = modifier
+                    .fillMaxWidth()
+                    .padding(32.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "No se encontraron categorías",
+                    color = Color.Gray,
+                    fontSize = 14.sp
+                )
+            }
+        }
+        else -> {
+            LazyColumn(
+                modifier = modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(vertical = 8.dp)
+            ) {
+                items(items = categorias, key = {it.id}){categoria ->
+                    CategoriasCard(
+                        categoria = categoria,
+                        modifier = Modifier.padding(vertical = 8.dp),
+                        onDetailClick = onDetailClick)
+                }
+            }
         }
     }
 }

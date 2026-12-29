@@ -8,7 +8,7 @@ class GetProductosUseCase(
     private val repository: ProductoRepository
 ) {
     suspend operator fun invoke(paginaActual: Int = 1, tamPagina: Int = 10, buscar: String?,
-                                categoriaId: String?, stockBajo: Boolean?,
+                                categoriaId: String?, stockBajo: Boolean,
                                 activo: Boolean?): Result<ResultadoPaginado<Producto>>
         = repository.getProductos(paginaActual, tamPagina, buscar, categoriaId, stockBajo, activo)
 }

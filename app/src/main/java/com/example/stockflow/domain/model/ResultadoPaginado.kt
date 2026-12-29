@@ -6,4 +6,7 @@ data class ResultadoPaginado<T>(
     val tamPagina: Int,
     val totalItems: Int,
     val totalPaginas: Int
-)
+){
+    val tienePaginaSiguiente: Boolean
+        get() = paginaActual < totalPaginas
+}

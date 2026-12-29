@@ -1,12 +1,13 @@
 package com.example.stockflow.di
 
 import com.example.stockflow.data.remote.api.CategoriaApiService.CategoriaApiService
+import com.example.stockflow.data.remote.api.MovimientoApiService.MovimientoApiService
 import com.example.stockflow.data.remote.api.ProductoApiService.ProductoApiService
 import org.koin.dsl.module
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-private const val BASE_URL = "http://192.168.1.4:5211/api/"
+private const val BASE_URL = "http://192.168.1.5:5211/api/"
 
 val networkModule = module{
 
@@ -23,5 +24,9 @@ val networkModule = module{
 
     single {
         get<Retrofit>().create(ProductoApiService::class.java)
+    }
+
+    single{
+        get<Retrofit>().create(MovimientoApiService::class.java)
     }
 }

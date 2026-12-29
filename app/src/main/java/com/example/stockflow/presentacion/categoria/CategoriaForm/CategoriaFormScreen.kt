@@ -95,6 +95,14 @@ fun CategoriaFormScreen(
                 placeholder = "Descripción de la categoría",
                 minLines = 4
             )
+            if (uiState.errorMessage != null) {
+                Text(
+                    text = uiState.errorMessage ?: "",
+                    color = Color.Red,
+                    fontSize = 14.sp,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                )
+            }
         }
     }
 }
