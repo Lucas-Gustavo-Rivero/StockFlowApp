@@ -4,15 +4,21 @@ App Android para que un comerciante gestione el stock de su negocio desde el cel
 
 Está desarrollada en **Kotlin y Jetpack Compose**, organizada con **Clean Architecture + MVVM** y conectada a una **API REST propia en ASP.NET Core** (se ejecuta por separado).
 
-<!--
-CAPTURAS: guardá las imágenes en docs/ y quitá este comentario.
-
 ## Capturas
 
-| Productos | Escáner | Registrar movimiento | Historial |
-|---|---|---|---|
-| ![Productos](docs/productos.png) | ![Escáner](docs/escaner.png) | ![Movimiento](docs/movimiento.png) | ![Historial](docs/historial.png) |
--->
+<p align="center">
+  <img src="docs/productos.jpg" alt="Listado de productos" width="23%">
+  <img src="docs/detalle-producto.jpg" alt="Detalle de producto" width="23%">
+  <img src="docs/nuevo-producto.jpg" alt="Alta de producto" width="23%">
+  <img src="docs/categorias.jpg" alt="Categorías" width="23%">
+</p>
+
+<p align="center">
+  <img src="docs/historial.jpg" alt="Historial de movimientos" width="23%">
+  <img src="docs/registrar-entrada.jpg" alt="Registro de una entrada" width="23%">
+  <img src="docs/stock-insuficiente.jpg" alt="Bloqueo por stock insuficiente" width="23%">
+  <img src="docs/ajuste.jpg" alt="Ajuste de stock" width="23%">
+</p>
 
 ## Funcionalidades
 
@@ -93,6 +99,14 @@ Compose ──evento──▶ ViewModel ──▶ UseCase ──▶ Repository �
    ```
    Desde el emulador, `10.0.2.2` apunta a la computadora anfitriona. En un dispositivo físico, usar la IP local de la computadora, con ambos en la misma red.
 4. Ejecutar la configuración `app`.
+
+## Próximos pasos
+
+- Extender la caché de Room a productos y movimientos.
+- Dashboard con el resumen del inventario.
+- Notificaciones locales de stock bajo.
+- Preferencias con DataStore.
+- Pruebas unitarias de casos de uso y ViewModels.
 
 ## Autor
 
