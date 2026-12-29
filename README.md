@@ -7,17 +7,17 @@ Está desarrollada en **Kotlin y Jetpack Compose**, organizada con **Clean Archi
 ## Capturas
 
 <p align="center">
-  <img src="docs/productos.jpg" alt="Listado de productos" width="23%">
-  <img src="docs/detalle-producto.jpg" alt="Detalle de producto" width="23%">
-  <img src="docs/nuevo-producto.jpg" alt="Alta de producto" width="23%">
-  <img src="docs/categorias.jpg" alt="Categorías" width="23%">
+  <img src="productos.jpg" alt="Listado de productos" width="23%">
+  <img src="detalle-producto.jpg" alt="Detalle de producto" width="23%">
+  <img src="nuevo-producto.jpg" alt="Alta de producto" width="23%">
+  <img src="categorias.jpg" alt="Categorías" width="23%">
 </p>
 
 <p align="center">
-  <img src="docs/historial.jpg" alt="Historial de movimientos" width="23%">
-  <img src="docs/registrar-entrada.jpg" alt="Registro de una entrada" width="23%">
-  <img src="docs/stock-insuficiente.jpg" alt="Bloqueo por stock insuficiente" width="23%">
-  <img src="docs/ajuste.jpg" alt="Ajuste de stock" width="23%">
+  <img src="historial.jpg" alt="Historial de movimientos" width="23%">
+  <img src="registrar-entrada.jpg" alt="Registro de una entrada" width="23%">
+  <img src="stock-insuficiente.jpg" alt="Bloqueo por stock insuficiente" width="23%">
+  <img src="ajuste.jpg" alt="Ajuste de stock" width="23%">
 </p>
 
 ## Funcionalidades
